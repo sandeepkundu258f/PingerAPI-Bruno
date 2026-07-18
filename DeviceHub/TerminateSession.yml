@@ -1,0 +1,20 @@
+info:
+  name: TerminateSession
+  type: http
+  seq: 2
+
+http:
+  method: DELETE
+  url: http://localhost:5181/api/DeviceHub/ca563e43-88f8-46a5-91c1-4ff5c466d58f/TerminateSession
+  headers:
+    - name: accept
+      value: text/plain
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

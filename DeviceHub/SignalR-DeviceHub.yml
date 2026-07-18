@@ -1,0 +1,17 @@
+info:
+  name: SignalR-DeviceHub
+  type: websocket
+  seq: 3
+
+websocket:
+  url: http://localhost:5181/device-hub
+  message:
+    type: text
+    data: "{\"protocol\":\"json\",\"version\":1}\x1e"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  timeout: 0
+  keepAliveInterval: 0

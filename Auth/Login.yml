@@ -1,0 +1,45 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5181/api/Auth/Login
+  headers:
+    - name: accept
+      value: "*/*"
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: Username
+        type: text
+        value: sandeep
+      - name: Password
+        type: text
+        value: password
+      - name: DeviceIdentifier
+        type: text
+        value: 3fa85f64-5717-4562-b3fc-2c963f66afa9
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+
+        if (body && body.access_token) {
+          bru.setEnvVar("access_token", body.access_token);
+          console.log("access_token saved to environment");
+        } else {
+          console.warn("access_token not found in response");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
